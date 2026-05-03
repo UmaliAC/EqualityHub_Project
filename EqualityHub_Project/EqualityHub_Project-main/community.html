@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community & Support | EqualityHub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>EqualityHub.</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="learn.html">Learn & About</a>
+            <a href="community.html" class="active">Community & Support</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="page-header">
+            <span class="tag" style="margin-bottom: 10px; display: inline-block;">SDG 5: Gender Equality</span>
+            <h2>Community & Support</h2>
+            <p style="color: var(--text-muted); font-size: 18px; max-width: 600px; margin: 0 auto;">
+                A safe space to share. You are not alone, and your feelings are valid.
+            </p>
+        </section>
+
+        <section class="split-layout">
+            <section class="panel">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; border-bottom: 2px solid var(--bg-main); padding-bottom: 15px;">
+                    <h3 style="margin: 0; font-size: 24px; color: var(--primary);">Safe Space Forum</h3>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn" onclick="togglePostForm()" style="padding: 10px 20px; font-size: 14px;">+ Share Your Story</button>
+                    </div>
+                </div>
+
+                <div id="newPostForm" class="panel" style="display: none; background: #fdf2f2; margin-bottom: 20px; border: 1px dashed var(--accent);">
+                    <h4>How are you feeling today?</h4>
+                    <input type="text" id="postTitle" class="form-control" placeholder="Title for your post..." style="margin-bottom:10px">
+                    <select id="postCategory" class="form-control" style="margin-bottom:10px">
+                        <option value="Advice Needed">Seeking Support/Advice</option>
+                        <option value="Discussion">General Discussion</option>
+                    </select>
+                    <textarea id="postText" class="form-control" placeholder="It's okay to let it out here..." style="margin-bottom:10px; height: 100px;"></textarea>
+                    <button class="btn" onclick="addNewPost()">Post Anonymously</button>
+                </div>
+                
+                <div id="forumFeed" class="forum-feed">
+                    <!-- Default Post -->
+                    <article class="forum-post" data-category="Discussion">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=150&q=80" alt="Avatar" class="avatar">
+                        <div class="post-content" style="width: 100%;">
+                            <div style="display: flex; justify-content: space-between;">
+                                <h5 class="post-title">Dealing with unfair roles in group projects</h5>
+                                <span class="reply-toggle" style="font-size: 11px; color: var(--accent); cursor: pointer; font-weight: 600;" onclick="toggleReplies(this)">💬 View Support (2)</span>
+                            </div>
+                            <div class="post-meta"><span class="tag">Discussion</span> • Posted by Anonymous • 2 hours ago</div>
+                            <p style="font-size: 14px; margin: 10px 0 20px 0; color: var(--text-muted);">Why is it always expected that girls do the documentation and boys do the hands-on science?</p>
+                            <div class="reply-section" style="display: none; background: #fdfcf0; padding: 15px; border-radius: 10px; border-left: 4px solid #f1c40f;">
+                                <div class="replies-container">
+                                    <div class="bot-msg" style="font-size: 13px; margin-bottom: 10px; padding-bottom: 5px; border-bottom: 1px solid #eee;">
+                                        <strong>Peer Support:</strong> That sounds really frustrating. Your skills are valuable for more than just documentation!
+                                    </div>
+                                    <div class="bot-msg" style="font-size: 13px; margin-bottom: 10px; padding-bottom: 5px; border-bottom: 1px solid #eee;">
+                                        <strong>KindSoul:</strong> I'm sorry you're feeling this pressure. Have you thought about how you'd like to bring it up to them?
+                                    </div>
+                                </div>
+                                <div style="display: flex; gap: 5px; margin-top: 10px;">
+                                    <input type="text" class="form-control" placeholder="Talk to them..." style="padding:8px; font-size:12px;">
+                                    <button class="btn" onclick="submitUserReply(this)" style="padding: 5px 15px; font-size: 12px;">Reply</button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <aside>
+                <div class="panel" style="background: #eff6ff; border: none;">
+                    <h4 style="margin-top:0;">Self-Care Reminder</h4>
+                    <p style="font-size: 13px; line-height: 1.5;">Take a deep breath. Your worth is not defined by others' expectations. You are doing enough.</p>
+                </div>
+                <div class="panel" style="margin-top: 20px;">
+                    <h3 style="margin: 0 0 10px 0; font-size: 20px;">Report an Incident</h3>
+                    <form onsubmit="event.preventDefault(); alert('Reported. We will keep this safe.');">
+                        <div class="form-group"><textarea class="form-control" placeholder="What happened? (Confidential)" required></textarea></div>
+                        <button type="submit" class="btn" style="width: 100%;">Submit Privately</button>
+                    </form>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <script>
+        const caringLibrary = {
+            "Discussion": [
+                "I hear you, and it’s completely valid to feel that way.",
+                "Thank you for being brave enough to share this. It helps others feel less alone.",
+                "That sounds like a heavy situation. How are you holding up right now?",
+                "I appreciate you opening up about this. You deserve to be heard."
+            ],
+            "Advice Needed": [
+                "It’s okay to feel overwhelmed. Remember to be kind to yourself today.",
+                "I'm so sorry you're going through this. Please know your feelings matter.",
+                "That sounds really tough. Sending you a lot of strength right now.",
+                "Take a moment to breathe. You don't have to figure it all out at once."
+            ],
+            "FollowUps": [
+                "I'm glad you're talking about it. Does sharing it make it feel a little lighter?",
+                "That’s a great perspective. I’m rooting for you!",
+                "Exactly. Please keep being kind to yourself.",
+                "I’m listening. If you need to vent more, I’m right here.",
+                "You are handled this with a lot of grace."
+            ]
+        };
+
+        function togglePostForm() {
+            const form = document.getElementById('newPostForm');
+            form.style.display = form.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function toggleReplies(element) {
+            const section = element.closest('.post-content').querySelector('.reply-section');
+            section.style.display = (section.style.display === 'none') ? 'block' : 'none';
+            updateToggleText(element, section);
+        }
+
+        function updateToggleText(btn, section) {
+            const count = section.querySelectorAll('.bot-msg').length;
+            btn.innerText = section.style.display === 'none' ? `💬 View Support (${count})` : "🔼 Hide Support";
+        }
+
+        function deleteItem(btn, type) {
+            if(confirm(`Remove this ${type}?`)) {
+                const parent = btn.closest(type === 'post' ? 'article' : '.bot-msg');
+                parent.remove();
+            }
+        }
+
+        function createCommentEl(user, text, isUser = false) {
+            const div = document.createElement('div');
+            div.className = "bot-msg";
+            div.style = "font-size: 13px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between;";
+            
+            let deleteBtn = isUser ? `<button onclick="deleteItem(this, 'reply')" style="background:none; border:none; color:#ff4d4d; cursor:pointer; font-size:10px;">Delete</button>` : '';
+            
+            div.innerHTML = `<div style="line-height:1.4;"><strong>${user}:</strong> ${text}</div> ${deleteBtn}`;
+            return div;
+        }
+
+        function submitUserReply(button) {
+            const input = button.previousElementSibling;
+            const text = input.value.trim();
+            if (!text) return;
+
+            const section = button.closest('.reply-section');
+            const container = section.querySelector('.replies-container');
+            container.appendChild(createCommentEl("You", text, true));
+            input.value = "";
+            updateToggleText(button.closest('.post-content').querySelector('.reply-toggle'), section);
+
+            // Empathetic Bot Response
+            setTimeout(() => {
+                const botResponse = caringLibrary.FollowUps[Math.floor(Math.random() * caringLibrary.FollowUps.length)];
+                container.appendChild(createCommentEl("KindnessBot", botResponse, false));
+                updateToggleText(button.closest('.post-content').querySelector('.reply-toggle'), section);
+            }, 2500);
+        }
+
+        function addNewPost() {
+            const title = document.getElementById('postTitle').value;
+            const text = document.getElementById('postText').value;
+            const cat = document.getElementById('postCategory').value;
+            if (!title || !text) return alert("Feel free to type whatever is on your mind.");
+
+            const feed = document.getElementById('forumFeed');
+            const article = document.createElement('article');
+            article.className = 'forum-post';
+            article.innerHTML = `
+                <div class="post-content" style="width:100%">
+                    <div style="display:flex; justify-content:space-between; align-items: center;">
+                        <h5 style="margin:0;">${title}</h5>
+                        <div style="display:flex; gap:10px;">
+                            <span class="reply-toggle" style="font-size:11px; color:var(--accent); cursor:pointer;" onclick="toggleReplies(this)">💬 View Support (0)</span>
+                            <button onclick="deleteItem(this, 'post')" style="background:none; border:none; color:#999; cursor:pointer; font-size:10px;">Delete</button>
+                        </div>
+                    </div>
+                    <div class="post-meta"><span class="tag">${cat}</span> • Posted by You • Just now</div>
+                    <p style="font-size:14px; margin:10px 0; color:#444;">${text}</p>
+                    <div class="reply-section" style="display:none; background:#f9f9f9; padding:15px; border-radius:10px; border-left: 4px solid var(--primary);">
+                        <div class="replies-container"></div>
+                        <div style="display:flex; gap:5px; margin-top:10px;">
+                            <input type="text" class="form-control" placeholder="Reply to your support group..." style="padding:8px; font-size:12px;">
+                            <button class="btn" onclick="submitUserReply(this)" style="padding:5px 15px; font-size:12px;">Reply</button>
+                        </div>
+                    </div>
+                </div>`;
+            feed.prepend(article);
+            togglePostForm();
+
+            // Caring bots jump in to support
+            for (let i = 1; i <= 2; i++) {
+                setTimeout(() => {
+                    const container = article.querySelector('.replies-container');
+                    const msg = caringLibrary[cat][Math.floor(Math.random() * caringLibrary[cat].length)];
+                    container.appendChild(createCommentEl("CommunityHeart", msg, false));
+                    updateToggleText(article.querySelector('.reply-toggle'), article.querySelector('.reply-section'));
+                }, i * 3000);
+            }
+        }
+    </script>
+</body>
+</html>
